@@ -29,7 +29,7 @@ This is currently unused and will never be called by the bot.
 
 ### `getCommandEndpoints() : PluginCommandEndpoint[]`
 
-Returns an array of `PluginCommandEndpoint` objects which describe the command endpoints exposed by this object. This method will be invoked exactly once during registration of the plugin with the bot. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoCommands`.
+Returns an array of [`PluginCommandEndpoint`](#the-plugincommandendpoint-class) objects which describe the command endpoints exposed by this object. This method will be invoked exactly once during registration of the plugin with the bot. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoCommands`.
 
 ### `getEventHandlers() : (async(Event $event))[]`
 
@@ -47,6 +47,13 @@ Invoked when the plugin is enabled in a room. This occurs both when the plugin i
 
 Invoked when the plugin is disabled in a room. This occurs both when the plugin is explicitly disabled in a chat room via the `!!plugin disable` built-in command, and when the bot leaves the room (if the plugin is enabled there). When a plugin has been explicitly disabled via a user interaction, the `$persist` argument will be `true`, indicating that the action will be remembered by the bot and that the plugin should clean up any persistent data that does not need to be kept while the plugin is inactive in the target room. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoDisable`.
 
+## Composite Traits
+
+Additional traits are provided which combine commonly used sets of default implementation traits
+
+- `Room11\Jeeves\Chat\Plugin\Traits\NoDisableEnable` combines `NoDisable` and `NoEnable`
+- `Room11\Jeeves\Chat\Plugin\Traits\CommandOnly` combines `NoDisable`, `NoEnable`, `NoEventHandlers` and `NoMessageHandler`.
+
 ## The `PluginCommandEndpoint` Class
 
 This is used to describe a command endpoint that is exposed by a plugin. In general, plugins will only need to construct these during execution of the [`getCommandEndpoints()`](#getcommandendpoints--plugincommandendpoint) method. The constructor signature is described below.
@@ -63,11 +70,11 @@ public function __construct(
 - `$name` is a unique, descriptive name for the endpoint. It should contain only alpha-numeric characters.
 - `$callback` will be invoked when a command mapped to the endpoint is invoked.
 - `$defaultCommand` is the default command that will be assigned to the endpoint when the plugin is enabled for the first time in a room. If omitted or `null` is passed, the endpoint will not be enabled by default.
-- `$description` is a human-readable description of what the endpoint does. If this is omitted, the plugin's description string will be used instead. In general, a plugin which only exposes a single command endpoint need not provide a description.
+- `$description` is a human-readable description of what the endpoint does. If this is omitted, the plugin's description string will be used instead. In general, a plugin which only exposes A command endpoint need not provide a description.
 
 ## Event Filter Strings
 
-Event filters can be used to capture arbitrary events received on the chat endpoints. The strings are used as the keys for the map returned by [`getEventHandlers()`](https://github.com/Room-11/Jeeves/wiki/The-Plugin-API/_edit#geteventhandlers--asyncevent-event).
+Event filters can be used to capture arbitrary events received on the chat endpoints. The strings are used as the keys for the map returned by [`getEventHandlers()`](#geteventhandlers--asyncevent-event).
 
 ### Filter syntax
 
@@ -92,8 +99,8 @@ Matches classes define event subtypes based on their API. Currently available cl
 - room    => RoomSourcedEvent
 - message => MessageEvent
 
-### Example filters:
+### Example filters
 
 - `type = 1` - matches all NewMessage events
 - `type = 1 & room = chat.stackoverflow.com#11` - matches all NewMessage events from [StackOverflow PHP chat](https://chat.stackoverflow.com/rooms/11/php)
-- `room=chat.stackoverflow.com#11&class=any(user,room)` - matchest any message from SO PHP chat that is UserSourcedEvent or RoomSourcedEvent
+- `room=chat.stackoverflow.com#11&class=any(user,room)` - matches any message from SO PHP chat that is UserSourcedEvent or RoomSourcedEvent
