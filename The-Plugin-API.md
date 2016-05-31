@@ -1,5 +1,3 @@
-A Jeeves plugin must implement all the methods of the `Room11\Jeeves\Chat\Plugin` interface. Many of these methods are often not required - for example, a plugin which only processes commands does not need to register an event handler or a general message handler. To help keep code tidy in these cases, a sent of traits with default "null" implementations are provided.
-
 ## Syntax Used In This Guide
 
 Some augmentations to valid PHP syntax are used in this guide.
@@ -13,7 +11,9 @@ A number of class names are assumed to be imported in this guide for brevity.
 
 `use Room11\Jeeves\Chat\Room\Room as ChatRoom;`
 
-## `Plugin` Interface Methods
+## The `Plugin` Interface
+
+A Jeeves plugin must implement all the methods of the `Room11\Jeeves\Chat\Plugin` interface. Many of these methods are often not required - for example, a plugin which only processes commands does not need to register an event handler or a general message handler. To help keep code tidy in these cases, a sent of traits with default "null" implementations are provided.
 
 ### `getName() : string`
 
