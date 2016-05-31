@@ -70,7 +70,7 @@ public function __construct(
 - `$name` is a unique, descriptive name for the endpoint. It should contain only alpha-numeric characters.
 - `$callback` will be invoked when a command mapped to the endpoint is invoked.
 - `$defaultCommand` is the default command that will be assigned to the endpoint when the plugin is enabled for the first time in a room. If omitted or `null` is passed, the endpoint will not be enabled by default.
-- `$description` is a human-readable description of what the endpoint does. If this is omitted, the plugin's description string will be used instead. In general, a plugin which only exposes A command endpoint need not provide a description.
+- `$description` is a human-readable description of what the endpoint does. If this is omitted, the [plugin's description string](#getdescription--string) will be used instead. In general, a plugin which only exposes A command endpoint need not provide a description.
 
 ## Event Filter Strings
 
