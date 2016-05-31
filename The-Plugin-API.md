@@ -33,7 +33,7 @@ Returns an array of [`PluginCommandEndpoint`](#the-plugincommandendpoint-class) 
 
 #### `getEventHandlers() : (async(Event $event))[]`
 
-Returns a map of callbacks. The keys are event filter strings. When a websocket event matching the filter string is received, the callback will be invoked and the event will be passed to the first argument. This method will be invoked exactly once during registration of the plugin with the bot. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoEventHandlers`.
+Returns a map of callbacks. The keys are [event filter strings](#event-filter-strings). When a websocket event matching the filter string is received, the callback will be invoked and the event will be passed to the first argument. This method will be invoked exactly once during registration of the plugin with the bot. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoEventHandlers`.
 
 #### `getMessageHandler() : ?(async(Message $message))`
 
