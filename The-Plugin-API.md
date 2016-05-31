@@ -1,11 +1,38 @@
-## Syntax Used In This Guide
+## Contents
+
+- [Preface](#preface)
+  - [Syntax Used In This Guide](#syntax-used-in-this-guide)
+  - [Class Imports Used In This Guide](#class-imports-used-in-this-guide)
+- [The `Plugin` Interface](#the-plugin-interface)
+  - [`getName()`](#getname--string)
+  - [`getDescription()`](#getdescription--string)
+  - [`getHelpText()`](#gethelptext--string)
+  - [`getCommandEndpoints()`](#getcommandendpoints--plugincommandendpoint)
+  - [`getEventHandlers()`](#geteventhandlers--asyncevent-event)
+  - [`getMessageHandler()`](#getmessagehandler--asyncmessage-message)
+  - [`enableForRoom()`](#async-enableforroomchatroom-room-bool-persist)
+  - [`disableForRoom()`](#async-disableforroomchatroom-room-bool-persist)
+  - [Composite Default Implementation Traits](#composite-traits)
+- [The `PluginCommandEndpoint` Class](#the-plugincommandendpoint-class)
+- [Event Filter Strings](#event-filter-strings)
+  - [Syntax](#filter-syntax)
+  - [Supported Fields](#supported-filter-fields)
+    - [`type`](#typeid-typeanyids)
+    - [`room`](#roomid-roomanyids)
+    - [`class`](#classclass-classanyclasses-classallclasses)
+  - [Examples](#example-filters)
+
+
+## Preface
+
+### Syntax Used In This Guide
 
 Some augmentations to valid PHP syntax are used in this guide.
 
 - `async` is used to indicate that the return value of a function may be either a `\Generator` (which will be resolved as a co-routine) or an `\Amp\Promise` (which will be awaited to ensure the task that it represents is completed). Any other return value will be ignored.
 - Callback signatures are indicated using a closure signature enclosed in parenthesis. Async callbacks use `async` instead of the `function` keyword, for brevity.
 
-## Class Imports Used In This Guide
+### Class Imports Used In This Guide
 
 A number of class names are assumed to be imported in this guide for brevity.
 
@@ -47,7 +74,7 @@ Invoked when the plugin is enabled in a room. This occurs both when the plugin i
 
 Invoked when the plugin is disabled in a room. This occurs both when the plugin is explicitly disabled in a chat room via the `!!plugin disable` built-in command, and when the bot leaves the room (if the plugin is enabled there). When a plugin has been explicitly disabled via a user interaction, the `$persist` argument will be `true`, indicating that the action will be remembered by the bot and that the plugin should clean up any persistent data that does not need to be kept while the plugin is inactive in the target room. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoDisable`.
 
-## Composite Traits
+### Composite Traits
 
 Additional traits are provided which combine commonly used sets of default implementation traits
 
@@ -76,13 +103,13 @@ public function __construct(
 
 Event filters can be used to capture arbitrary events received on the chat websockets. The strings are used as the keys for the map returned by [`getEventHandlers()`](#geteventhandlers--asyncevent-event).
 
-### Filter syntax
+### Filter Syntax
 
 Filters are similar in appearance to `application/x-www-form-urlencoded` strings. They do not need to be URL-encoded, instead values that contain characters that need to be escaped can be quoted as strings using single or double quotes.
 
 A filter is constructed from one or more conditions, separated by ampersands. All of the conditions must match for a filter to be considered to match. A condition is comprised of a field name on the left and a value for comparison on the right. The comparison value may also be a set, the behaviour of the set is defined by it's name, valid set names are field-dependent and documented below. Whitespace between symbols is tolerated.
 
-### Supported filter fields
+### Supported Filter Fields
 
 #### `type={id}, type=any({ids})`
 
@@ -99,7 +126,7 @@ Matches classes define event subtypes based on their API. Currently available cl
 - room    => RoomSourcedEvent
 - message => MessageEvent
 
-### Example filters
+### Example Filters
 
 - `type = 1` - matches all NewMessage events
 - `type = 1 & room = chat.stackoverflow.com#11` - matches all NewMessage events from [StackOverflow PHP chat](https://chat.stackoverflow.com/rooms/11/php)
