@@ -74,7 +74,7 @@ public function __construct(
 
 ## Event Filter Strings
 
-Event filters can be used to capture arbitrary events received on the chat endpoints. The strings are used as the keys for the map returned by [`getEventHandlers()`](#geteventhandlers--asyncevent-event).
+Event filters can be used to capture arbitrary events received on the chat websockets. The strings are used as the keys for the map returned by [`getEventHandlers()`](#geteventhandlers--asyncevent-event).
 
 ### Filter syntax
 
