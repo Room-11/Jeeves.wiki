@@ -43,7 +43,7 @@ Invoked when the plugin is disabled in a room. This occurs both when the plugin 
 
 ## The `PluginCommandEndpoint` Class
 
-This is used to describe a command endpoint that is exposed by a plugin. In general, plugins will only need to construct these during execution of the [`getCommandEndpoints()`](#public-function-getcommandendpoints--plugincommandendpoint) method. The constructor signature is described below.
+This is used to describe a command endpoint that is exposed by a plugin. In general, plugins will only need to construct these during execution of the [`getCommandEndpoints()`](#getcommandendpoints--plugincommandendpoint) method. The constructor signature is described below.
 
 ### `public function __construct(string $name, callable $callback, $defaultCommand = null, $description = null)`
 
