@@ -40,15 +40,15 @@ A number of class names are assumed to be imported in this guide for brevity.
 
 ## The `Plugin` Interface
 
-A Jeeves plugin must implement all the methods of the `Room11\Jeeves\Chat\Plugin` interface. Many of these methods are often not required - for example, a plugin which only processes commands does not need to register an event handler or a general message handler. To help keep code tidy in these cases, a sent of traits with default "null" implementations are provided.
+A Jeeves plugin must implement all the methods of the `Room11\Jeeves\System\Plugin` interface.
 
 #### `getName() : string`
 
-Returns a unique (case-insensitive) name for the plugin. This may be called multiple time during the lifetime of the bot and should consistently return the same string.
+Returns a unique (case-insensitive) name for the plugin. This may be called multiple time during the lifetime of the bot and should consistently return the same string. The `BasePlugin` implementation returns the class name.
 
 #### `getDescription() : string`
 
-Returns a human-readable description of what the plugin does. This may be called multiple time during the lifetime of the bot and should consistently return the same string.
+Returns a human-readable description of what the plugin does. This may be called multiple time during the lifetime of the bot and should consistently return the same string. `BasePlugin` does not implement this method.
 
 #### `getHelpText(array $args): string`
 
@@ -56,30 +56,27 @@ This is currently unused and will never be called by the bot.
 
 #### `getCommandEndpoints() : PluginCommandEndpoint[]`
 
-Returns an array of [`PluginCommandEndpoint`](#the-plugincommandendpoint-class) objects which describe the command endpoints exposed by this object. This method will be invoked exactly once during registration of the plugin with the bot. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoCommands`.
+Returns an array of [`PluginCommandEndpoint`](#the-plugincommandendpoint-class) objects which describe the command endpoints exposed by this object. This method will be invoked exactly once during registration of the plugin with the bot.
 
 #### `getEventHandlers() : (async(Event $event))[]`
 
-Returns a map of callbacks. The keys are [event filter strings](#event-filter-strings). When a websocket event matching the filter string is received, the callback will be invoked and the event will be passed to the first argument. This method will be invoked exactly once during registration of the plugin with the bot. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoEventHandlers`.
+Returns a map of callbacks. The keys are [event filter strings](#event-filter-strings). When a websocket event matching the filter string is received, the callback will be invoked and the event will be passed to the first argument. This method will be invoked exactly once during registration of the plugin with the bot.
 
 #### `getMessageHandler() : ?(async(Message $message))`
 
-Returns a callback that will be invoked once for every message that received. The corresponding `Message` object will be passed to the callback. This method may return `null` if the plugin does not wish to register a message handler. This method will be invoked exactly once during registration of the plugin with the bot. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoMessageHandler`.
+Returns a callback that will be invoked once for every message that received. The corresponding `Message` object will be passed to the callback. This method may return `null` if the plugin does not wish to register a message handler. This method will be invoked exactly once during registration of the plugin with the bot.
 
 #### `async enableForRoom(ChatRoom $room, bool $persist)`
 
-Invoked when the plugin is enabled in a room. This occurs both when the plugin is explicitly enabled in a chat room via the `!!plugin enable` built-in command, and when the bot joins the room (if the plugin is enabled there). When a plugin has been explicitly enabled via a user interaction, the `$persist` argument will be `true`, indicating that the action will be remembered by the bot and that the plugin should initialise any persistent data that is required for proper operation in the target room. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoEnable`.
+Invoked when the plugin is enabled in a room. This occurs both when the plugin is explicitly enabled in a chat room via the `!!plugin enable` built-in command, and when the bot joins the room (if the plugin is enabled there). When a plugin has been explicitly enabled via a user interaction, the `$persist` argument will be `true`, indicating that the action will be remembered by the bot and that the plugin should initialise any persistent data that is required for proper operation in the target room.
 
 #### `async disableForRoom(ChatRoom $room, bool $persist)`
 
-Invoked when the plugin is disabled in a room. This occurs both when the plugin is explicitly disabled in a chat room via the `!!plugin disable` built-in command, and when the bot leaves the room (if the plugin is enabled there). When a plugin has been explicitly disabled via a user interaction, the `$persist` argument will be `true`, indicating that the action will be remembered by the bot and that the plugin should clean up any persistent data that does not need to be kept while the plugin is inactive in the target room. A default implementation is provided by `Room11\Jeeves\Chat\Plugin\Traits\NoDisable`.
+Invoked when the plugin is disabled in a room. This occurs both when the plugin is explicitly disabled in a chat room via the `!!plugin disable` built-in command, and when the bot leaves the room (if the plugin is enabled there). When a plugin has been explicitly disabled via a user interaction, the `$persist` argument will be `true`, indicating that the action will be remembered by the bot and that the plugin should clean up any persistent data that does not need to be kept while the plugin is inactive in the target room.
 
-### Composite Traits
+## The `BasePlugin` class
 
-Additional traits are provided which combine commonly used sets of default implementation traits
-
-- `Room11\Jeeves\Chat\Plugin\Traits\NoDisableEnable` combines `NoDisable` and `NoEnable`
-- `Room11\Jeeves\Chat\Plugin\Traits\CommandOnly` combines `NoDisable`, `NoEnable`, `NoEventHandlers` and `NoMessageHandler`.
+Many of the methods in the `Plugin` interface are often not required - for example, a plugin which only processes commands does not need to register an event handler or a general message handler. To help keep code tidy in these cases, plugins may extend the `Room11\Jeeves\System\BasePlugin` class which provides default "null" implementations of most methods.
 
 ## The `PluginCommandEndpoint` Class
 
