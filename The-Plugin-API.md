@@ -6,7 +6,7 @@
 - [The `Plugin` Interface](#the-plugin-interface)
   - [`getName()`](#getname--string)
   - [`getDescription()`](#getdescription--string)
-  - [`getHelpText()`](#gethelptext--string)
+  - [`getHelpText()`](#gethelptextarray-args-string) *(Unused)*
   - [`getCommandEndpoints()`](#getcommandendpoints--plugincommandendpoint)
   - [`getEventHandlers()`](#geteventhandlers--asyncevent-event)
   - [`getMessageHandler()`](#getmessagehandler--asyncmessage-message)
