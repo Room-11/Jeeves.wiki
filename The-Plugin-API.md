@@ -12,7 +12,7 @@
   - [`getMessageHandler()`](#getmessagehandler--asyncmessage-message)
   - [`enableForRoom()`](#async-enableforroomchatroom-room-bool-persist)
   - [`disableForRoom()`](#async-disableforroomchatroom-room-bool-persist)
-  - [Composite Default Implementation Traits](#composite-traits)
+- [The `BasePlugin` Class](#the-baseplugin-class)
 - [The `PluginCommandEndpoint` Class](#the-plugincommandendpoint-class)
 - [Event Filter Strings](#event-filter-strings)
   - [Syntax](#filter-syntax)
